@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brown Butter</title>
+<meta name="description" content="Brown Butter — bakes from Jakarta. Order on WhatsApp.">
+<link rel="icon" href="assets/icon-sm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: loud, sweet, cheeky — a bakery that shouts, like a sports DTC brand.
+IDEA: the butter block from the logo is the "ball" — it travels down the page and docks in every section.
+PICTURE: a CSS 3D butter stick (yellow faces, pink ends) turning with scroll over giant type.
+COLOUR and TYPE: brand navy #325088, butter yellow #F5C74E, pink #E8609D, cream ground; Anton for shouting, Archivo for talking.
+LAYOUT: cream hero, navy story rows, giant banner, colour-block product cards, how-to-order, navy footer.
+*/
+:root{color-scheme:light;--navy:#325088;--deep:#22396A;--yel:#F5C74E;--pink:#E8609D;--cream:#FFF6E0;--ink:#1D2B4A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.88;margin:0;letter-spacing:.005em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn-navy{background:var(--navy);color:var(--yel)}
+.btn-yel{background:var(--yel);color:var(--navy)}
+.btn .ar{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:12px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+nav.solid{background:var(--cream);box-shadow:0 1px 0 rgba(50,80,136,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+nav img{height:46px;width:auto}
+nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;align-items:center}
+nav ul a{text-decoration:none;font-weight:800;color:var(--navy)}
+nav ul .btn{color:var(--yel)}
+@media(max-width:600px){nav .hide-m{display:none}nav img{height:38px}}
+
+/* the butter */
+.butter{position:fixed;left:0;top:0;width:300px;height:150px;z-index:6;pointer-events:none;perspective:1400px;transform-origin:50% 50%;will-change:transform}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.f{position:absolute;border-radius:6px}
+.fr,.bk{width:300px;height:150px;background:linear-gradient(160deg,#F9D26A,#F5C74E 55%,#EDB93C)}
+.fr{transform:translateZ(75px);display:grid;place-items:center}
+.fr span{font:900 30px/0.9 Archivo,sans-serif;color:var(--navy);opacity:.85;text-align:center;letter-spacing:-.01em}
+.bk{transform:rotateY(180deg) translateZ(75px)}
+.tp,.bt{width:300px;height:150px}
+.tp{background:#FADB82;transform:rotateX(90deg) translateZ(75px)}
+.bt{background:#D9A834;transform:rotateX(-90deg) translateZ(75px)}
+.sd{width:150px;height:150px;left:75px;background:linear-gradient(160deg,#EE79AE,#E8609D)}
+.rt{transform:rotateY(90deg) translateZ(150px)}
+.lt{transform:rotateY(-90deg) translateZ(150px);background:#D44F8A}
+.slot{aspect-ratio:2/1;position:relative}
+.slot::after{content:"";position:absolute;left:12%;right:12%;bottom:-22%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,60,.28),transparent)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 60px;position:relative;background:var(--cream)}
+.hero .wrap{display:grid;gap:24px;width:100%}
+.hero h1{font-size:clamp(84px,19vw,270px);color:var(--navy);text-align:center;position:relative}
+.hero h1 .l2{display:block;color:var(--pink)}
+.hero .slot{position:absolute;left:50%;top:52%;width:clamp(170px,27vw,360px);transform:translate(-50%,-50%)}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.hero-foot p{max-width:340px;margin:0;font-weight:600;font-size:17px;color:var(--navy)}
+.sticker{position:fixed;left:18px;bottom:18px;z-index:15;width:104px;height:104px;border-radius:50%;background:var(--yel);color:var(--navy);display:grid;place-items:center;text-align:center;font:900 15px/1.05 Archivo,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(30,40,80,.25);transform:rotate(-10deg);transition:transform .25s}
+.sticker:hover{transform:rotate(0) scale(1.05)}
+
+/* story */
+.story{background:var(--navy);color:var(--cream);padding:clamp(70px,10vw,140px) 0}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.row+.row{margin-top:clamp(70px,10vw,140px)}
+.row.rev .card{order:2}
+.card{border-radius:26px;aspect-ratio:16/11;position:relative;overflow:visible;display:grid}
+.card .bg{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--yel)}
+.card .bg img{width:100%;height:100%;object-fit:cover}
+.card .slot{position:absolute;width:52%;right:-10%;top:50%;transform:translateY(-50%)}
+.row.rev .card .slot{right:auto;left:-10%}
+.story h2{font-size:clamp(54px,7.4vw,104px);color:var(--yel)}
+.story p{max-width:44ch;font-size:17px;color:#E9EDF7}
+@media(max-width:760px){.row{grid-template-columns:1fr}.row.rev .card{order:0}.card .slot{width:48%;right:-4%}.row.rev .card .slot{left:-4%}}
+
+/* banner */
+.banner{background:var(--deep);padding:clamp(80px,12vw,160px) 0 clamp(50px,7vw,90px);text-align:center;overflow:hidden}
+.banner h2{font-size:clamp(80px,17vw,250px);color:#4F6AA0;position:relative}
+.banner h2 b{font-weight:400;color:var(--cream);display:block}
+.banner .slot{position:absolute;left:50%;top:48%;width:clamp(150px,22vw,300px);transform:translate(-50%,-50%)}
+.banner p{color:var(--yel);font-weight:800;margin:30px 0 0;font-size:18px}
+
+/* products */
+.menu{padding:clamp(70px,9vw,120px) 0}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.menu h2{font-size:clamp(56px,8vw,112px);color:var(--navy)}
+.note{font-size:13px;color:#5A678A;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.menu-head .slot{width:clamp(110px,14vw,170px);margin-right:4%}
+.prod{border-radius:26px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:10px;min-height:520px;position:relative;overflow:hidden}
+.prod .ph{height:250px;display:grid;place-items:center;margin:4px 0 8px}
+.prod .ph img{max-height:250px;width:auto;max-width:92%;filter:drop-shadow(0 18px 18px rgba(0,0,0,.28));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .ph img{transform:rotate(-8deg) scale(1.06)}
+.prod h3{font:900 clamp(24px,2.4vw,30px)/1 Archivo,sans-serif;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.prod p{margin:0;font-size:15px;opacity:.9}
+.prod .meta{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font:900 34px/1 Archivo,sans-serif;white-space:nowrap}
+.prod .btn{background:var(--fg);color:var(--bgc)}
+
+/* how */
+.how{background:var(--yel);color:var(--navy);padding:clamp(70px,9vw,120px) 0}
+.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,6vw,80px);align-items:center}
+.how h2{font-size:clamp(56px,8vw,110px)}
+.how .slot{width:min(70%,320px);margin:40px auto 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{background:var(--cream);border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.steps .k{font-family:Anton,sans-serif;font-size:40px;line-height:1;color:var(--pink);width:44px;text-align:center}
+.steps h3{margin:0 0 4px;font:900 20px/1.2 Archivo,sans-serif}
+.steps p{margin:0;font-size:15px}
+@media(max-width:760px){.how-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--navy);color:var(--cream);padding:60px 0 120px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:start}
+footer .logo{background:var(--cream);border-radius:20px;padding:14px 18px}
+footer .logo img{height:70px;width:auto}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none;font-weight:700}
+footer a:hover{color:var(--yel)}
+footer small{display:block;margin-top:26px;color:#AFC0E2;font-size:13px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prod,.btn,.sticker{transition:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Brown Butter home"><img src="assets/logo-sm.png" alt="Brown Butter"></a>
+    <ul>
+      <li class="hide-m"><a href="#menu">Menu</a></li>
+      <li class="hide-m"><a href="#how">How to order</a></li>
+      <li><a class="btn btn-navy wa" data-msg="hi brown butter! i'd like to order" href="#">Order</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="butter" id="butter" aria-hidden="true">
+  <div class="cube" id="cube">
+    <div class="f fr"><span>BROWN<br>BUTTER</span></div>
+    <div class="f bk"></div><div class="f tp"></div><div class="f bt"></div>
+    <div class="f sd rt"></div><div class="f sd lt"></div>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="big">Butter<span class="l2">First.</span>
+        <div class="slot" data-rx="-14" data-ry="-28" data-rz="-8"></div>
+      </h1>
+      <div class="hero-foot">
+        <p>Cookies, cakes and treats from Jakarta, built on one very good ingredient. Order on WhatsApp — we'll take it from there.</p>
+        <a class="btn btn-navy wa" data-msg="hi brown butter! i'd like to order" href="#">Order now <span class="ar">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <div class="row">
+        <div class="card">
+          <div class="bg"><img src="assets/photos/jam-toast.webp" alt="Jam & Toast Cookie on Brown Butter paper" loading="lazy"></div>
+          <div class="slot" data-rx="18" data-ry="150" data-rz="10"></div>
+        </div>
+        <div>
+          <h2 class="big">Browned,<br>not rushed.</h2>
+          <p>Butter cooked until it turns nutty and golden. It's where the name comes from, and it's right there in the dough of cookies like our Jam &amp; Toast.</p>
+        </div>
+      </div>
+      <div class="row rev">
+        <div class="card">
+          <div class="bg"><img src="assets/photos/hero-stack.webp" alt="A stack of Brown Butter bakes" loading="lazy"></div>
+          <div class="slot" data-rx="-10" data-ry="310" data-rz="-12"></div>
+        </div>
+        <div>
+          <h2 class="big">Made to<br>be shared.</h2>
+          <p>A few for yourself, or a mix for the table. Tell us what it's for on WhatsApp and we'll help you pick.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap">
+      <h2 class="big">Eat more<b>butter</b>
+        <div class="slot" data-rx="-20" data-ry="540" data-rz="0"></div>
+      </h2>
+      <p>november – december menu · order on whatsapp</p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div><h2 class="big">The menu</h2>
+        <p class="note">November – December menu. Ask us on WhatsApp for availability.</p></div>
+        <div class="slot" data-rx="-12" data-ry="610" data-rz="-14"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap how-grid">
+      <div>
+        <h2 class="big">Ordering<br>is easy.</h2>
+        <div class="slot" data-rx="-16" data-ry="700" data-rz="6"></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><img src="assets/logo-sm.png" alt="Brown Butter"></div>
+    <ul>
+      <li><a class="wa" data-msg="hi brown butter!" href="#">WhatsApp</a></li>
+      <li><a href="https://taraeats.com" rel="noopener">Also from us: tara →</a></li>
+    </ul>
+    <div>
+      <small>© <span id="yr"></span> Brown Butter · a PT Tara Sejahtera Lestari company</small>
+    </div>
+  </div>
+</footer>
+
+<a class="sticker wa" data-msg="hi brown butter! i'd like to order" href="#">ORDER<br>VIA WA</a>
+
+<script>
+{
+const WA = '6281110129278'; // WhatsApp, country code first, no +
+const products = [
+  {n:'Mexican Hot Chocolate Cookie', d:'Dark chocolate cookie dough, milk chocolate bits, speckled with cayenne pepper and cinnamon for warmth.', p:'48k', img:'mexican-hot-chocolate', bg:'#43231A', fg:'#FFF3D6'},
+  {n:'Crumble Cake', d:'Cinnamon and nutmeg mixed into the cake batter, layered with cinnamon crumble and topped with a vanilla glaze.', p:'55k', img:'crumble-cake', bg:'#8691B5', fg:'#1D2B4A'},
+  {n:'Jam & Toast Cookie', d:'Brown butter cookie dough coated in homemade toast crumbs, topped with mixed berry jam and white chocolate.', p:'48k', img:'jam-toast', bg:'#F5C74E', fg:'#1D2B4A'},
+  {n:'Carrot Cake Whoopie Pie', d:'A fluffy whipped cream cheese frosting sandwiched between two carrot cake cookies.', p:'60k', img:'carrot-whoopie', bg:'#E8609D', fg:'#FFFFFF'},
+  {n:'Christmas Pudding Eggnog Ice Cream', d:'Eggnog ice cream base swirled with bits of Christmas pudding. Christmas in every bite.', p:'135k', img:'eggnog-ice-cream', bg:'#F06F2A', fg:'#1D2B4A'},
+  {n:'Cheese Pretzel', d:'Pretzel covered in mozzarella, Emmental and cheddar for the yummiest bite.', p:'60k', img:'cheese-pretzel', bg:'#325088', fg:'#FFF3D6'}
+];
+const steps = [
+  {k:'A', h:'Pick your bakes', p:'Browse the menu above and choose what you want.'},
+  {k:'B', h:'Chat with us on WhatsApp', p:'Tap any order button — your pick is already typed in. We confirm stock, total and delivery time.'},
+  {k:'C', h:'Confirm and enjoy', p:'We sort out payment and pickup or delivery with you right in the chat.'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML = products.map(x => `
+  <article class="prod" style="background:${x.bg};color:${x.fg};--fg:${x.fg};--bgc:${x.bg}">
+    <div class="ph"><img src="assets/products/${x.img}.webp" alt="${esc(x.n)}" loading="lazy"></div>
+    <h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+    <div class="meta"><span class="price">${esc(x.p)}</span>
+    <a class="btn wa" data-msg="hi brown butter! i'd like to order: ${esc(x.n)}" href="#">Order <span class="ar">→</span></a></div>
+  </article>`).join('');
+document.getElementById('steps').innerHTML = steps.map(s => `<li><span class="k">${s.k}</span><div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p></div></li>`).join('');
+document.getElementById('yr').textContent = new Date().getFullYear();
+for (const a of document.querySelectorAll('.wa')) {
+  a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.dataset.msg || '');
+  a.target = '_blank'; a.rel = 'noopener';
+}
+
+const nav = document.getElementById('nav');
+const butter = document.getElementById('butter');
+const cube = document.getElementById('cube');
+const slots = [...document.querySelectorAll('.slot')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 300;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+let cur = null;
+
+function target() {
+  const vc = innerHeight / 2;
+  const r = slots.map(s => {
+    const b = s.getBoundingClientRect();
+    return {x: b.left + b.width/2, y: b.top + b.height/2, w: b.width,
+      rx: +s.dataset.rx, ry: +s.dataset.ry, rz: +s.dataset.rz};
+  });
+  let i = r.findIndex((s, k) => s.y <= vc && r[k+1] && r[k+1].y >= vc);
+  if (i < 0) return r[0].y > vc ? r[0] : r[r.length - 1];
+  const a = r[i], b = r[i+1];
+  let t = (vc - a.y) / (b.y - a.y);
+  t = ease(Math.min(1, Math.max(0, (t - .22) / .56)));
+  const o = {};
+  for (const k of ['x','y','w','rx','ry','rz']) o[k] = lerp(a[k], b[k], t);
+  return o;
+}
+
+function frame() {
+  const t = target();
+  if (!cur || reduce) cur = {...t};
+  else for (const k in t) cur[k] = lerp(cur[k], t[k], .14);
+  const s = cur.w / W;
+  butter.style.transform = `translate(${cur.x - W/2}px, ${cur.y - 75}px) scale(${s})`;
+  cube.style.transform = `rotateX(${cur.rx}deg) rotateY(${cur.ry}deg) rotateZ(${cur.rz}deg)`;
+  nav.classList.toggle('solid', scrollY > 40);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
